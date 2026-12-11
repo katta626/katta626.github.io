@@ -45,3 +45,6 @@ const io = new IntersectionObserver((entries) => {
   });
 }, { rootMargin: '0px 0px -8% 0px' });
 document.querySelectorAll('[data-pop]').forEach((el) => io.observe(el));
+
+// ---------- whiteboard flowcharts, only on pages that have them ----------
+if (document.querySelector('[data-flow]')) import('./whiteboard.js');

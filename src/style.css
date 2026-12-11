@@ -359,3 +359,26 @@ figcaption { font-family: var(--sans); font-size: 0.875rem; color: var(--ink-2);
   *, *::before, *::after { transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
   .js [data-pop] { opacity: 1; transform: none; }
 }
+
+/* ---------- whiteboard flowcharts ---------- */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.wb {
+  grid-column: 1 / -1; margin-top: clamp(8px, 2vw, 24px);
+  background: #f6f5f0; color: #26262a;
+  border: 10px solid #cfd0cc; border-radius: 6px;
+  box-shadow: inset 0 0 0 1px #b9bab5, inset 0 2px 18px rgba(0, 0, 0, 0.06), 0 18px 40px rgba(0, 0, 0, 0.35);
+  padding: clamp(14px, 2.4vw, 28px) clamp(12px, 2.4vw, 32px) clamp(16px, 2.4vw, 26px);
+  display: grid; gap: 12px;
+}
+.ml-entry + .wb, .wb + .ml-entry { margin-top: var(--gutter); }
+.wb-title { font-family: 'Caveat', cursive; font-weight: 600; font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); line-height: 1.1; color: #26262a; }
+.wb-title::after { content: ''; display: block; width: 4.5em; height: 3px; margin-top: 4px; background: #c22f2f; border-radius: 2px; transform: rotate(-1deg); opacity: 0.8; }
+.wb-board { min-height: 120px; }
+.wb-board svg { display: block; overflow: visible; }
+.wb-label { font-family: 'Caveat', 'Comic Sans MS', cursive; font-weight: 500; font-size: 20px; }
+.wb-small { font-size: 17px; }
+.wb-note { font-family: 'Caveat', cursive; font-size: 1.25rem; line-height: 1.25; color: #c22f2f; max-width: 70ch; }
+.wb-note::before { content: '\2192  '; }
+.js .wb .wb-node { opacity: 0; transform: translateY(6px); transition: opacity 0.5s var(--ease), transform 0.5s var(--ease); transition-delay: calc(var(--i) * 110ms); }
+.js .wb.drawn .wb-node { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .js .wb .wb-node { opacity: 1; transform: none; transition: none; } }
